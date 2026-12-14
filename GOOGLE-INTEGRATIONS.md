@@ -4,13 +4,13 @@ Nenhuma conta foi alterada. A configuração inicial não contém identificadore
 
 ## Perfil da Empresa no Google
 
-1. Usar o perfil existente. Conferir nome VIDRAART, categoria principal de vidraçaria disponível no painel, telefone +5562981023167 e segunda a sexta-feira, das 08h às 18h. Categorias secundárias apenas para atividades comprovadas e disponíveis. Manter o endereço oculto e cadastrar Goiânia e Aparecida de Goiânia em [áreas de cobertura](https://support.google.com/business/answer/9157481?hl=pt-BR).
+1. Usar o [perfil existente da VIDRAART](https://share.google/oTO5d3LXqJgI06kAx). Conferir a categoria principal de vidraçaria disponível no painel, telefone +5562981023167 e segunda a sexta-feira, das 08h às 18h. Categorias secundárias apenas para atividades comprovadas e disponíveis. Manter o endereço oculto e conferir nas [áreas de cobertura](https://support.google.com/business/answer/9157481?hl=pt-BR) os dez municípios listados em SEO-STRATEGY.md.
 2. Descrição sugerida para revisão pela empresa
 
    > A VIDRAART atende residências e empresas em Goiânia, Aparecida de Goiânia e região. Trabalhamos com portas e janelas de vidro, box para banheiro, espelhos sob medida, vidros em geral e esquadrias. Fazemos instalação e manutenção de vidros no local do cliente, mediante agendamento.
 
 3. Conferir os oito serviços com o catálogo do site. Publicar fotos próprias autorizadas, sem endereço, dados de clientes ou localização presumida. Aprovar o uso das imagens que mostrem pessoas ou reflexos. Pedir avaliações honestas após o trabalho, sem incentivo ou seleção de clientes por satisfação. Responder sem expor detalhes pessoais.
-4. Copiar o link público do perfil e o de solicitar avaliações para as respectivas variáveis do README. Conferir os dois em janela anônima. Adicionar ao campo de site do perfil a origem definitiva sem barra final seguida de `/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile`. Usar a URL limpa como canônica.
+4. O link público do perfil já está no site. Para habilitar o botão de avaliação direta, preencher GOOGLE_REVIEW_URL com o link de solicitar avaliações fornecido pelo painel e conferir em janela anônima. Adicionar ao campo de site do perfil a origem definitiva sem barra final seguida de `/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile`. Usar a URL limpa como canônica.
 5. Mensalmente comparar cliques no site, ligações e termos do perfil com a campanha orgânica no GA4 e pedidos qualificados registrados pela equipe. Não somar interações como se fossem clientes distintos.
 
 ## Search Console e Bing

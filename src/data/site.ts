@@ -61,6 +61,19 @@ export const cities = [
   },
 ].map((c) => ({ ...c, url: '/areas-de-atendimento/' + c.slug + '/' }))
 export type City = (typeof cities)[number]
+// Apenas as duas cidades prioritárias possuem páginas próprias.
+export const regionalCities = [
+  { name: 'Abadia de Goiás', slug: 'abadia-de-goias' },
+  { name: 'Aragoiânia', slug: 'aragoiania' },
+  { name: 'Goianira', slug: 'goianira' },
+  { name: 'Hidrolândia', slug: 'hidrolandia' },
+  { name: 'Nerópolis', slug: 'neropolis' },
+  { name: 'Santo Antônio de Goiás', slug: 'santo-antonio-de-goias' },
+  { name: 'Senador Canedo', slug: 'senador-canedo' },
+  { name: 'Trindade', slug: 'trindade' },
+]
+export const coverage = [...cities, ...regionalCities]
+const cityList = new Intl.ListFormat('pt-BR').format(coverage.map((city) => city.name))
 export const nav = [
   ['/', 'Início'],
   ['/sobre/', 'Sobre nós'],
@@ -81,7 +94,7 @@ export const faq = [
   ],
   [
     'Quais cidades são atendidas?',
-    'Atendemos Goiânia e Aparecida de Goiânia. Para outros municípios da região, consulte a disponibilidade pelo WhatsApp.',
+    `Atendemos no imóvel do cliente em ${cityList}. Para outras cidades, consulte a equipe pelo WhatsApp.`,
   ],
   [
     'A VIDRAART atende Goiânia?',

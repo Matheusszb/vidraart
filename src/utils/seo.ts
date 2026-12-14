@@ -1,4 +1,4 @@
-import { company, cities, nav, privacy } from '../data/site'
+import { company, cities, coverage, nav, privacy } from '../data/site'
 import { profile } from '../data/config'
 import { services, type Service } from '../data/services'
 import { photo } from '../data/photos'
@@ -22,7 +22,7 @@ export function metadata(
   const crumbs = path === '/' ? [] : [nav[0], ...(parent ? [parent] : []), [path, label]]
   const business = { '@id': absolute('/#empresa') }
   const website = { '@id': absolute('/#website') }
-  const areaServed = cities.map((c) => ({
+  const areaServed = coverage.map((c) => ({
     '@type': 'City',
     name: c.name,
     containedInPlace: { '@type': 'State', name: 'Goiás' },

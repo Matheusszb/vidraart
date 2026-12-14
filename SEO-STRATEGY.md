@@ -32,6 +32,8 @@ Termos de conserto de portas, conserto ou troca de vidro e manutenção de box d
 
 ## Expansão e qualidade
 
+A cobertura confirmada inclui Goiânia, Aparecida de Goiânia, Abadia de Goiás, Aragoiânia, Goianira, Hidrolândia, Nerópolis, Santo Antônio de Goiás, Senador Canedo e Trindade. As dez cidades constam do formulário e de areaServed. A cobertura é independente da criação de páginas municipais e da segmentação paga.
+
 A home resume as duas cidades. Páginas municipais respondem à busca por profissional local. Páginas de serviço concentram buscas por item, inclusive com cidade. Monitorar consultas compartilhadas entre URLs. Se a intenção for a mesma, reforçar links para a página mais útil e consolidar duplicatas com redirecionamento.
 
 O módulo `src/data/planning.ts` reserva os cruzamentos de box, portas, espelhos e manutenção com as duas cidades. Antes de criar uma URL /{cidade}/{serviço}/, documentar procura distinta, perguntas próprias e um caso autorizado com localização confirmada. Adicionar a rota ao sitemap e aos links de contexto apenas quando publicada. Não há páginas automáticas para bairros ou expansão.

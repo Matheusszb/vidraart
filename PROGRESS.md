@@ -4,6 +4,8 @@ Inventário concluído. Pasta inicial sem código, com 13 JPEG e uma marca PNG t
 
 ## Concluído
 
+- Perfil da VIDRAART no Google integrado à home, rodapé e marcação semântica. Dez municípios confirmados no formulário e nas áreas de atendimento. Goiânia e Aparecida de Goiânia mantêm páginas próprias.
+
 - Arquitetura Astro estática, dados centralizados, layout, navegação e páginas de conteúdo.
 - Portfólio otimizado, orçamento e contato, SEO regional, respostas e marcação semântica.
 - Infraestrutura de eventos e consentimento, orientações de Ads e Perfil, configuração de hospedagem e documentação.

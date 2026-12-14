@@ -5,7 +5,10 @@ function checked(value: string | undefined, pattern: RegExp) {
   return value
 }
 const https = /^https:\/\/[^\s<>"]+$/i
-export const profile = checked(import.meta.env.GOOGLE_BUSINESS_PROFILE_URL, https)
+export const profile = checked(
+  import.meta.env.GOOGLE_BUSINESS_PROFILE_URL || 'https://share.google/oTO5d3LXqJgI06kAx',
+  https,
+)
 export const reviews = checked(import.meta.env.GOOGLE_REVIEW_URL, https)
 export const tracking = {
   gtm: checked(import.meta.env.GTM_ID, /^GTM-[A-Z0-9]+$/),

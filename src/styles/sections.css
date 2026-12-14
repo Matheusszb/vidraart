@@ -113,6 +113,27 @@
 .areas .textlink {
   margin-top: 16px;
 }
+.areas h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  font-size: 18px;
+}
+.areas ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 8px 18px;
+  padding-left: 18px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.areas li::marker {
+  color: var(--bronze);
+}
+.google-profile {
+  border-top: 1px solid var(--line);
+  padding-block: 32px;
+}
 .faq h2 {
   margin-bottom: 24px;
 }

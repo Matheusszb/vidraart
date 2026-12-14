@@ -34,7 +34,8 @@ Copie `.env.example` para `.env` no desenvolvimento ou use as [variáveis do amb
 | Variável | Como usar |
 |---|---|
 | SITE_URL | Origem HTTPS definitiva, sem caminho ou parâmetros. Somente no ambiente de produção. |
-| GOOGLE_BUSINESS_PROFILE_URL, GOOGLE_REVIEW_URL | Links HTTPS oficiais do perfil e de avaliação, respectivamente. |
+| GOOGLE_BUSINESS_PROFILE_URL | Opcional. Substitui o [perfil da VIDRAART](https://share.google/oTO5d3LXqJgI06kAx) já configurado. |
+| GOOGLE_REVIEW_URL | Link oficial para escrever uma avaliação. O botão de avaliação direta permanece oculto até receber esse link. |
 | GTM_ID | Contêiner web. Tem precedência sobre as tags diretas. |
 | GA4_ID | ID de medição para uso direto, sem GTM. |
 | GOOGLE_ADS_CONVERSION_ID, GOOGLE_ADS_CONVERSION_LABEL | Identificador AW- e rótulo da ação do formulário para uso direto. |

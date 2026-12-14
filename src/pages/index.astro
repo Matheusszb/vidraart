@@ -10,6 +10,7 @@ import { profile, reviews } from '../data/config'
 import Base from '../layouts/Base.astro'
 import Hero from '../components/Hero.astro'
 import Services from '../components/Services.astro'
+import { ArrowUpRight } from '@lucide/astro'
 ---
 
 <Base
@@ -48,16 +49,18 @@ import Services from '../components/Services.astro'
     <FAQ />
   </div>
   {profile && (
-    <section class="wrap heading row">
-      <h2>Avaliações no Google</h2>
-      <a class="textlink" href={profile}>
-        Ver perfil e avaliações
-      </a>
-      {reviews && (
-        <a class="textlink" href={reviews}>
-          Avaliar a VIDRAART
+    <section class="wrap final row google-profile">
+      <h2>VIDRAART no Google</h2>
+      <div class="actions">
+        <a class="textlink" href={profile} target="_blank" rel="noopener noreferrer">
+          Ver perfil e avaliações <ArrowUpRight size={18} />
         </a>
-      )}
+        {reviews && (
+          <a class="textlink" href={reviews} target="_blank" rel="noopener noreferrer">
+            Avaliar a VIDRAART <ArrowUpRight size={18} />
+          </a>
+        )}
+      </div>
     </section>
   )}
   <Quote />

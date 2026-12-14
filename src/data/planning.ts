@@ -1,16 +1,6 @@
 // Planejamento editorial. Não importar em rotas, menus, formulários ou sitemap.
 import type { City } from './site'
 import type { Service } from './services'
-export const reviewCoverage = [
-  'Senador Canedo',
-  'Trindade',
-  'Goianira',
-  'Hidrolândia',
-  'Abadia de Goiás',
-  'Aragoiânia',
-  'Santo Antônio de Goiás',
-  'Nerópolis',
-]
 export const reviewServices = ['Guarda-corpos', 'Divisórias de vidro']
 export const candidateSlugs = [
   'box-para-banheiro',

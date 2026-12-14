@@ -71,6 +71,17 @@ try {
       set.add(data[key])
     }
     check(data.count === 1 && data.imgs, 'markup ' + path)
+    const business = data.graph.find((entry) => entry['@type'].includes('LocalBusiness'))
+    const areas = business.areaServed.map((area) => area.name)
+    check(new Set(areas).size === 10, 'areaServed ' + path)
+    check(data.links.includes(business.sameAs[0]), 'Google Business Profile ' + path)
+    if (path === '/') {
+      assert.equal(await page.locator('.google-profile a').first().getAttribute('href'), business.sameAs[0])
+      const options = await page.locator('[name=cidade] option').allTextContents()
+      assert.deepEqual(options.map((item) => item.trim()), ['Selecione', ...areas, 'Outra cidade'])
+      assert.deepEqual(areas.slice(0, 2), ['Goiânia', 'Aparecida de Goiânia'])
+      assert.deepEqual(await page.locator('.areas li').allTextContents(), areas.slice(2))
+    }
     check(
       data.robots.startsWith(live ? 'index' : 'noindex') && new URL(data.canonical).pathname === path,
       'canonical ' + path,
@@ -90,6 +101,7 @@ try {
         'crumb ' + path,
       )
     if (path.startsWith('/servicos/') && path !== '/servicos/') {
+      assert.deepEqual(data.graph.find((g) => g['@type'] === 'Service').areaServed, business.areaServed)
       check(
         data.graph.some((g) => g['@type'] === 'Service'),
         'service ' + path,
@@ -182,6 +194,11 @@ try {
   assert(!/João|Cidade Teste|Bairro Teste|50%/.test(raw))
   for (const e of ['phone_click', 'whatsapp_click', 'quote_form_submit'])
     assert.equal((await events()).filter((x) => x === e).length, 1)
+  await page.selectOption('[name=cidade]', 'santo-antonio-de-goias')
+  await page.click('form button[type=submit]')
+  const regional = new URL(await page.evaluate(() => window.sample))
+  assert(regional.searchParams.get('text').includes('Cidade: Santo Antônio de Goiás'))
+  assert(!regional.searchParams.get('text').includes('Cidade Teste'))
   await page.goto(origin + '/areas-de-atendimento/aparecida-de-goiania/')
   assert.equal(await page.inputValue('[name=cidade]'), 'aparecida-de-goiania')
   await page.goto(origin + '/projetos/')

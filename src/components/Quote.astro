@@ -1,5 +1,5 @@
 ---
-import { cities, company, greeting, privacy, tel, type City } from '../data/site'
+import { coverage, company, greeting, privacy, tel, type City } from '../data/site'
 import { services, type Service } from '../data/services'
 import WA from './WA.astro'
 import { Phone } from '@lucide/astro'
@@ -38,7 +38,7 @@ const { service, city } = Astro.props
         Cidade
         <select name="cidade" required>
           <option value="">Selecione</option>
-          {cities.map((c) => (
+          {coverage.map((c) => (
             <option value={c.slug} selected={city?.slug === c.slug}>
               {c.name}
             </option>
