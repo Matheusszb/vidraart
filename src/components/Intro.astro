@@ -1,0 +1,20 @@
+---
+import Photo from './Photo.astro'
+import { ArrowUpRight } from '@lucide/astro'
+import { company } from '../data/site'
+---
+
+<section class="split pale about">
+  <Photo id={8} />
+  <div class="prose">
+    <h2 class="rule">Sobre nós</h2>
+    <p>{company.intro}</p>
+    <p>
+      Da instalação à manutenção, conversamos com você sobre o uso do espaço, as medidas e o acabamento de
+      cada peça.
+    </p>
+    <a class="btn" href="/sobre/">
+      Conheça a VIDRAART <ArrowUpRight size={19} />
+    </a>
+  </div>
+</section>

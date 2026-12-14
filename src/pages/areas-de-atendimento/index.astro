@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/PageHead.astro'
+import Areas from '../../components/Areas.astro'
+import FAQ from '../../components/FAQ.astro'
+import Process from '../../components/Process.astro'
+import { faq } from '../../data/site'
+const description =
+  'Consulte a cobertura da VIDRAART para serviços de vidraçaria em Goiânia, Aparecida de Goiânia e região. O atendimento é feito diretamente no imóvel.'
+---
+
+<Base
+  title="Áreas de atendimento em Goiás | VIDRAART"
+  label="Áreas de atendimento"
+  description={description}
+  image={8}
+>
+  <PageHead title="Onde a VIDRAART atende" description={description} image={8} />
+  <Process />
+  <div class="wrap block columns">
+    <Areas />
+    <FAQ items={[faq[2], faq[9], faq[10], faq[11]]} />
+  </div>
+</Base>

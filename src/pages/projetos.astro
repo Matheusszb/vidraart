@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import Gallery from '../components/Gallery.astro'
+const description =
+  'Veja fotos de projetos residenciais e comerciais da VIDRAART. Explore box para banheiro, portas, janelas, espelhos e esquadrias e peça um orçamento para seu espaço.'
+---
+
+<Base
+  title="Projetos de vidraçaria e esquadrias | VIDRAART"
+  label="Projetos"
+  description={description}
+  image={6}
+>
+  <PageHead title="Projetos da VIDRAART" description={description} />
+  <Gallery />
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro'
+import { company, tel } from '../data/site'
+import { enabled } from '../data/config'
+---
+
+<Base
+  title="Política de privacidade | VIDRAART"
+  label="Política de privacidade"
+  description="Saiba como a VIDRAART prepara sua solicitação de orçamento, como funciona o contato pelo WhatsApp e quais são as opções de privacidade."
+>
+  <article class="wrap prose policy">
+    <h1>Política de privacidade</h1>
+    <h2>Pedido de orçamento</h2>
+    <p>
+      A VIDRAART usa as informações que você envia para entender o serviço, responder ao pedido e combinar o
+      atendimento. O formulário monta no navegador uma mensagem com nome, cidade, bairro, serviço, tipo de
+      imóvel, descrição e medidas opcionais. O site não mantém uma base de dados de pedidos.
+    </p>
+    <p>
+      Ao continuar, o texto vai para o WhatsApp em um link que pode ficar no histórico do navegador. Você
+      decide se envia a mensagem à equipe. O WhatsApp segue sua{' '}
+      <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">
+        própria política de privacidade
+      </a>
+      . Evite incluir documentos, informações sensíveis ou fotos de terceiros.
+    </p>
+    <h2>Navegação e medição</h2>
+    <p>
+      A hospedagem pode registrar informações técnicas das requisições, como IP, data e página acessada, para
+      entregar e proteger o site.
+    </p>
+    <p>
+      {enabled
+        ? 'Com sua autorização, ferramentas do Google podem usar cookies, identificadores de anúncios e parâmetros de campanha para medir visitas, serviços consultados, cliques de contato e uso do formulário. Sua escolha fica salva neste navegador e pode ser alterada em Preferências de cookies, no rodapé. A recusa não impede o orçamento.'
+        : 'Nesta versão, as ferramentas externas de análise de visitas e publicidade estão desativadas. O site não instala cookies de mensuração.'}{' '}
+      Os eventos do site não incluem nome, bairro, telefone do visitante ou o texto do pedido.
+    </p>
+    <h2>Contato sobre seus dados</h2>
+    <p>
+      Para pedir informações sobre o uso, a correção ou a exclusão dos dados enviados à VIDRAART, entre em
+      contato pelo telefone{' '}
+      <a href={tel} data-event="phone_click" data-position="politica">
+        {company.phone}
+      </a>
+      .
+    </p>
+  </article>
+</Base>

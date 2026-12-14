@@ -1,0 +1,65 @@
+{
+  "porta-vidro-area-coberta": [
+    420,
+    800,
+    1200
+  ],
+  "janela-vidro-perfil-escuro": [
+    420,
+    800,
+    1200
+  ],
+  "box-vidro-duas-duchas": [
+    420,
+    800,
+    1200
+  ],
+  "box-vidro-perfil-branco": [
+    420,
+    800,
+    1200
+  ],
+  "box-vidro-perfil-preto": [
+    420,
+    800,
+    1200
+  ],
+  "vidros-ambiente-comercial": [
+    420,
+    800,
+    1200,
+    1600
+  ],
+  "vidros-escada-interna": [
+    420,
+    800,
+    1200
+  ],
+  "esquadrias-area-piscina": [
+    420,
+    720
+  ],
+  "vidros-mezanino": [
+    420,
+    800,
+    1200
+  ],
+  "espelho-bancada": [
+    420,
+    800,
+    960
+  ],
+  "espelho-lavabo": [
+    420,
+    800,
+    960
+  ],
+  "porta-perfil-grafite": [
+    420,
+    526
+  ],
+  "espelho-parede-sala": [
+    420,
+    797
+  ]
+}

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import Services from '../components/Services.astro'
+import Process from '../components/Process.astro'
+import { company } from '../data/site'
+---
+
+<Base
+  title="Sobre a VIDRAART | Soluções em vidros e esquadrias"
+  label="Sobre nós"
+  description={company.intro}
+  image={7}
+>
+  <PageHead title="Sobre a VIDRAART" description={company.intro} image={7} />
+  <div class="pale">
+    <div class="wrap block columns">
+      <section class="prose">
+        <h2>Uma conversa no seu espaço</h2>
+        <p>
+          Uma janela de cozinha, uma porta de loja e um espelho de banheiro têm funções diferentes. Por isso,
+          começamos entendendo como você usa o ambiente e o que precisa mudar.
+        </p>
+        <p>
+          O atendimento acontece no local do cliente. É lá que podemos conferir medidas e observar os detalhes
+          do acabamento.
+        </p>
+      </section>
+      <section class="prose">
+        <h2>Instalação e manutenção</h2>
+        <p>
+          Se você está reformando, fale com a equipe sobre o que já está pronto e o que ainda vai mudar. Se
+          precisa de manutenção, descreva a peça e o problema que percebeu.
+        </p>
+        <a class="textlink" href="/projetos/">
+          Veja projetos reais da VIDRAART
+        </a>
+      </section>
+    </div>
+  </div>
+  <Services />
+  <Process />
+</Base>

@@ -1,0 +1,24 @@
+---
+import WA from './WA.astro'
+import { wa } from '../data/site'
+interface Props {
+  position: string
+  service?: string
+  city?: string
+  class?: string
+}
+const { position, service, city, class: cls = 'btn' } = Astro.props
+---
+
+<a
+  href={wa(service, city)}
+  data-event="whatsapp_click"
+  data-position={position}
+  class={cls}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={cls === 'float' ? 'Conversar pelo WhatsApp' : undefined}
+>
+  <WA />
+  <slot />
+</a>

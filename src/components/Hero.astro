@@ -1,0 +1,83 @@
+---
+import { ChevronLeft, ChevronRight, ArrowUpRight, Layers, House, MapPin, Wrench } from '@lucide/astro'
+import Photo from './Photo.astro'
+import Contact from './Contact.astro'
+const slides = [
+  [6, 'Projeto comercial'],
+  [8, 'Esquadrias residenciais'],
+  [10, 'Espelho sob medida'],
+  [3, 'Box para banheiro'],
+] as const
+---
+
+<section class="hero" aria-label="Projetos em destaque">
+  {slides.map(([id, name], i) => (
+    <div class="slide" hidden={i !== 0} data-label={name}>
+      <Photo id={id} sizes="100vw" priority={!i} />
+    </div>
+  ))}
+  <div class="wrap stage">
+    <div class="copy">
+      <h1>
+        Vidraçaria em Goiânia <br />e Aparecida de Goiânia<span>.</span>
+      </h1>
+      <p>
+        Soluções em vidros e esquadrias sob medida para transformar ambientes residenciais e comerciais em
+        Goiânia, Aparecida de Goiânia e região.
+      </p>
+      <div class="actions">
+        <Contact position="hero">Solicitar orçamento pelo WhatsApp</Contact>
+        <a class="btn outline" href="/projetos/">
+          Conheça nossos projetos <ArrowUpRight size={19} />
+        </a>
+      </div>
+    </div>
+    <div class="row controls">
+      <button aria-label="Projeto anterior">
+        <ChevronLeft />
+      </button>
+      <button aria-label="Próximo projeto">
+        <ChevronRight />
+      </button>
+      <span id="counter">01</span>
+      <span class="track"></span>04
+      <span id="caption" aria-live="polite">
+        {slides[0][1]}
+      </span>
+    </div>
+  </div>
+</section>
+<div class="features">
+  <div class="wrap">
+    <div>
+      <Layers />
+      Projetos sob medida
+    </div>
+    <div>
+      <House />
+      Residencial e comercial
+    </div>
+    <div>
+      <MapPin />
+      Atendimento regional
+    </div>
+    <div>
+      <Wrench />
+      Instalação e manutenção
+    </div>
+  </div>
+</div>
+<script>
+  const slides = document.querySelectorAll<HTMLElement>('.slide')
+  let current = 0
+  document.querySelectorAll('.controls button').forEach((button, i) =>
+    button.addEventListener('click', () => {
+      slides[current].hidden = true
+      current = (current + (i ? 1 : -1) + slides.length) % slides.length
+      slides[current].hidden = false
+      document.querySelector('#caption')!.textContent = slides[current].dataset.label!
+      document.querySelector('#counter')!.textContent = String(current + 1).padStart(2, '0')
+      document.querySelector<HTMLElement>('.track')!.style.setProperty('--progress', (current + 1) * 25 + '%')
+    }),
+  )
+</script>

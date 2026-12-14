@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import Quote from '../components/Quote.astro'
+import Areas from '../components/Areas.astro'
+import FAQ from '../components/FAQ.astro'
+import { faq } from '../data/site'
+const description =
+  'Fale com a VIDRAART pelo WhatsApp ou telefone (62) 98102-3167. Atendemos de segunda a sexta-feira, das 08h às 18h, no local do cliente.'
+---
+
+<Base
+  title="Contato e orçamento de vidraçaria | VIDRAART"
+  label="Contato"
+  description={description}
+  image={10}
+>
+  <PageHead title="Fale com a VIDRAART" description={description} />
+  <Quote />
+  <div class="wrap block columns">
+    <Areas />
+    <FAQ items={[faq[0], faq[7], faq[10], faq[11]]} />
+  </div>
+</Base>

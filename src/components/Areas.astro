@@ -1,0 +1,23 @@
+---
+import { cities } from '../data/site'
+import { MapPin, ArrowUpRight } from '@lucide/astro'
+import Contact from './Contact.astro'
+---
+
+<section class="areas">
+  <h2 class="rule">Áreas de atendimento</h2>
+  <p>
+    Atendemos no seu imóvel em Goiânia, Aparecida de Goiânia e região, com horário combinado. Para outras
+    cidades, consulte a disponibilidade com a equipe.
+  </p>
+  {cities.map((c) => (
+    <a class="city" href={c.url}>
+      <MapPin size={21} />
+      {c.name}
+      <ArrowUpRight size={19} />
+    </a>
+  ))}
+  <Contact class="textlink" position="regiao">
+    Consultar meu bairro
+  </Contact>
+</section>

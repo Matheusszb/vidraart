@@ -1,0 +1,116 @@
+---
+import { ArrowUpRight, ZoomIn, ChevronLeft, ChevronRight, X } from '@lucide/astro'
+import { photo } from '../data/photos'
+import { services } from '../data/services'
+import Photo from './Photo.astro'
+import Contact from './Contact.astro'
+interface Props {
+  ids?: number[]
+  home?: boolean
+  service?: string
+}
+const { ids, home = false, service } = Astro.props
+const items = ids ? ids.map(photo) : [7, 8, 11, 3, 1, 2, 13, 6, 5, 12, 10, 4, 9].map(photo)
+const filters = ['Todos', ...new Set(items.map((p) => p.group))]
+---
+
+<section class="wrap block portfolio">
+  <div class="heading row">
+    <h2>{ids ? 'Projetos relacionados' : home ? 'Projetos' : 'Galeria de projetos'}</h2>
+    {!ids && (
+      <div class="filters">
+        {filters.map((group, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>{group}</button>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class:list={['gallery', { few: items.length <= 3 }]}>
+    {items.map((p, i) => (
+      <figure data-group={p.group} hidden={home && i > 3}>
+        <button class="enlarge" data-full={p.src} aria-label={'Ampliar foto de ' + p.alt.toLowerCase()}>
+          <Photo id={p.id} sizes="(max-width:760px) 50vw, 30vw" />
+          <span>
+            <ZoomIn size={20} />
+          </span>
+        </button>
+        <figcaption>
+          <a href={services[p.service].url}>
+            {services[p.service].name} <ArrowUpRight size={16} />
+          </a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="actions">
+    {home && (
+      <a class="btn ink" href="/projetos/">
+        Ver todos os projetos <ArrowUpRight size={18} />
+      </a>
+    )}
+    <Contact position="galeria" service={service} class="textlink">
+      Solicitar orçamento
+    </Contact>
+  </div>
+  <dialog class="light" aria-label="Foto ampliada">
+    <button aria-label="Fechar foto" class="close">
+      <X />
+    </button>
+    <button aria-label="Foto anterior" class="prev">
+      <ChevronLeft />
+    </button>
+    <figure>
+      <img src={items[0].src} loading="lazy" alt="" width="1200" height="1600" />
+      <figcaption aria-live="polite"></figcaption>
+      <a class="textlink" href={services[items[0].service].url}>
+        Ver serviço <ArrowUpRight size={18} />
+      </a>
+    </figure>
+    <button aria-label="Próxima foto" class="next">
+      <ChevronRight />
+    </button>
+  </dialog>
+</section>
+<script>
+  const figures = Array.from(document.querySelectorAll<HTMLElement>('.gallery figure'))
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button')
+  const limited = figures.some((f) => f.hidden)
+  const dialog = document.querySelector<HTMLDialogElement>('.light')!
+  const large = dialog.querySelector('img')!
+  let index = 0
+  const visible = () => figures.filter((f) => !f.hidden)
+  filters.forEach(
+    (btn, i) =>
+      (btn.onclick = () => {
+        filters.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
+        figures.forEach((f, j) => (f.hidden = i ? f.dataset.group !== btn.textContent : limited && j > 3))
+      }),
+  )
+  function show(n: number) {
+    const list = visible()
+    index = (n + list.length) % list.length
+    const fig = list[index]
+    large.src = fig.querySelector<HTMLElement>('.enlarge')!.dataset.full!
+    large.alt = fig.querySelector('img')!.alt
+    dialog.querySelector('figcaption')!.textContent = index + 1 + ' / ' + list.length + ' · ' + large.alt
+    dialog.querySelector('a')!.href = fig.querySelector('a')!.href
+    dialog.querySelectorAll<HTMLButtonElement>('.next,.prev').forEach((b) => (b.hidden = list.length === 1))
+  }
+  figures.forEach(
+    (fig) =>
+      (fig.querySelector('button')!.onclick = () => {
+        show(visible().indexOf(fig))
+        dialog.showModal()
+      }),
+  )
+  dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close()
+  dialog.querySelector<HTMLButtonElement>('.prev')!.onclick = () => show(index - 1)
+  dialog.querySelector<HTMLButtonElement>('.next')!.onclick = () => show(index + 1)
+  dialog.onkeydown = (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1)
+    if (e.key === 'ArrowRight') show(index + 1)
+  }
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close()
+  }
+</script>

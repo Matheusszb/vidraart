@@ -1,0 +1,51 @@
+---
+import { services, type Service } from '../../data/services'
+import { cities } from '../../data/site'
+import Base from '../../layouts/Base.astro'
+import PageHead from '../../components/PageHead.astro'
+import Gallery from '../../components/Gallery.astro'
+import FAQ from '../../components/FAQ.astro'
+import Quote from '../../components/Quote.astro'
+import Services from '../../components/Services.astro'
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }))
+}
+interface Props {
+  service: Service
+}
+const { service: s } = Astro.props
+const title = s.name + ' em Goiânia e Aparecida de Goiânia'
+---
+
+<Base
+  title={title + ' | VIDRAART'}
+  label={s.name}
+  description={s.description}
+  service={s}
+  image={s.images[0]}
+>
+  <PageHead title={title} description={s.description} image={s.images[0]} service={s.name} />
+  <section class="pale">
+    <div class="wrap block columns">
+      <div class="prose">
+        <h2>{s.name} no seu espaço</h2>
+        <p>{s.benefit}</p>
+        <p>{s.use}</p>
+      </div>
+      <div class="prose">
+        <h2>Como pedir o orçamento</h2>
+        <p>{s.tip}</p>
+        <p>
+          Com os detalhes em mãos, combine a conferência das medidas e o agendamento no imóvel em{' '}
+          <a href={cities[0].url}>Goiânia</a> ou <a href={cities[1].url}>Aparecida de Goiânia</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  <Gallery ids={s.images} service={s.name} />
+  <div class="wrap service-faq">
+    <FAQ items={s.faq} />
+  </div>
+  <Quote service={s} />
+  <Services list={s.related} title="Serviços complementares" />
+</Base>

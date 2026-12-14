@@ -1,0 +1,35 @@
+---
+import { services } from '../data/services'
+import Photo from './Photo.astro'
+import { ArrowUpRight } from '@lucide/astro'
+interface Props {
+  list?: number[]
+  title?: string
+  all?: boolean
+}
+const { list = [0, 1, 2, 3], title = 'Nossos serviços', all = false } = Astro.props
+---
+
+<section class="wrap block services">
+  <div class="row heading">
+    <h2>{title}</h2>
+    {!all && (
+      <a class="textlink" href="/servicos/">
+        Ver todos os serviços <ArrowUpRight size={19} />
+      </a>
+    )}
+  </div>
+  <div class:list={['tiles', { three: list.length === 3 }]}>
+    {list
+      .map((i) => services[i])
+      .map((s) => (
+        <a href={s.url} class="tile">
+          <Photo id={s.images[0]} sizes="(max-width: 800px) 50vw, 26vw" />
+          <h3>
+            {s.name}
+            <ArrowUpRight />
+          </h3>
+        </a>
+      ))}
+  </div>
+</section>

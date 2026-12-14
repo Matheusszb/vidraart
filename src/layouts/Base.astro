@@ -1,0 +1,256 @@
+---
+import '../styles/site.css'
+import '../styles/sections.css'
+import { MapPin, Clock3, Phone, Menu, X, ChevronDown, ArrowUpRight } from '@lucide/astro'
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import { company, nav, privacy, tel, cities, type City } from '../data/site'
+import { services, type Service } from '../data/services'
+import { profile, reviews, live, tracking, enabled } from '../data/config'
+import { metadata } from '../utils/seo'
+import Contact from '../components/Contact.astro'
+interface Props {
+  title: string
+  description: string
+  label?: string
+  image?: number
+  service?: Service
+  city?: City
+  error?: boolean
+}
+const { title, description, label = '', image = 6, service, city, error = false } = Astro.props
+const path = Astro.url.pathname
+const current = (href: string) =>
+  path === href ? 'page' : href !== '/' && path.startsWith(href) ? 'location' : undefined
+const { url, og, crumbs, json } = metadata(path, title, description, label, image, service)
+const context = { service: service?.name, city: city?.name }
+const quote = path === '/' || service || city || path === '/contato/' ? '#orcamento' : '/contato/#orcamento'
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06142e" />
+    <link rel="icon" href="/media/icone.png" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={live && !error ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}
+    />
+    {!error && <link rel="canonical" href={url} />}
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VIDRAART" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="google-site-verification" content={import.meta.env.GOOGLE_SITE_VERIFICATION} />
+    <meta name="msvalidate.01" content={import.meta.env.BING_SITE_VERIFICATION} />
+    {!error && <script type="application/ld+json" is:inline set:html={json} />}
+  </head>
+  <body
+    data-service={service?.slug}
+    data-city={city?.slug}
+    data-tags={enabled ? JSON.stringify(tracking) : undefined}
+  >
+    <a class="skip" href="#conteudo">
+      Ir para o conteúdo
+    </a>
+    <div class="utility">
+      <div class="wrap row">
+        <span>
+          <MapPin />
+          {company.region}
+        </span>
+        <span>
+          <Clock3 />
+          Seg a sex, das 08h às 18h
+        </span>
+        <a href={tel} data-event="phone_click" data-position="topo">
+          <Phone />
+          {company.phone}
+        </a>
+      </div>
+    </div>
+    <header>
+      <div class="wrap row bar">
+        <a class="brand" href="/" aria-label="VIDRAART, início">
+          <img
+            src="/media/vidraart.webp"
+            srcset="/media/vidraart-144.webp 144w, /media/vidraart-288.webp 288w, /media/vidraart.webp 480w"
+            sizes="(max-width:760px) 84px, 114px"
+            width="480"
+            height="320"
+            alt="VIDRAART"
+          />
+        </a>
+        <nav id="principal" aria-label="Principal">
+          {nav.map(([href, text]) => (
+            <div class="navitem">
+              <a href={href} aria-current={current(href)}>
+                {text}
+              </a>
+              {href === '/servicos/' && (
+                <>
+                  <button
+                    id="subtoggle"
+                    aria-expanded="false"
+                    aria-controls="submenu"
+                    aria-label="Exibir serviços"
+                  >
+                    <ChevronDown size={16} />
+                  </button>
+                  <div id="submenu" hidden>
+                    {services.map((s) => (
+                      <a href={s.url} aria-current={current(s.url)}>
+                        {s.name}
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </nav>
+        <a class="btn small" href={quote} data-event="quote_button_click" data-position="cabecalho">
+          <span>Solicitar orçamento</span>
+          <ArrowUpRight size={19} />
+        </a>
+        <button id="hamburger" aria-label="Menu principal" aria-controls="principal" aria-expanded="false">
+          <Menu />
+          <X />
+        </button>
+      </div>
+    </header>
+    <main id="conteudo">
+      {crumbs.length > 0 && !error && (
+        <nav class="wrap crumbs" aria-label="Caminho da página">
+          {crumbs.map(([href, name], i) =>
+            i === crumbs.length - 1 ? <span aria-current="page">{name}</span> : <a href={href}>{name}</a>,
+          )}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap footer">
+        <div>
+          <a href="/">
+            <img src="/media/vidraart-288.webp" width="144" height="96" alt="VIDRAART" />
+          </a>
+          <p>Soluções em vidros e esquadrias sob medida para residências e empresas.</p>
+          <Contact {...context} position="rodape" class="textlink">
+            Solicitar orçamento
+          </Contact>
+        </div>
+        <div>
+          <strong>Navegação</strong>
+          {nav.map(([href, text]) => (
+            <a href={href}>{text}</a>
+          ))}
+        </div>
+        <div>
+          <strong>Serviços</strong>
+          {services.map((s) => (
+            <a href={s.url}>{s.name}</a>
+          ))}
+        </div>
+        <div>
+          <strong>Atendimento</strong>
+          {cities.map((c) => (
+            <a href={c.url}>{c.name}</a>
+          ))}
+          <a href={tel} data-event="phone_click" data-position="rodape">
+            {company.phone}
+          </a>
+          <span>{company.hours}</span>
+          {profile && (
+            <a href={profile} target="_blank" rel="noopener noreferrer">
+              Perfil e avaliações no Google
+            </a>
+          )}
+          {reviews && (
+            <a href={reviews} target="_blank" rel="noopener noreferrer">
+              Avaliar no Google
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="wrap credits row">
+        <span>© {new Date().getFullYear()} VIDRAART</span>
+        <a href={privacy}>Política de privacidade</a>
+        {enabled && <button id="preferences">Preferências de cookies</button>}
+        <a href="https://mtsarts.com.br" target="_blank" rel="noopener noreferrer">
+          Desenvolvido por <b>MTS ARTS</b>
+        </a>
+      </div>
+    </footer>
+    <Contact {...context} position="flutuante" class="float" />
+    <div class="mobile-contact">
+      <a href={tel} data-event="phone_click" data-position="barra">
+        <Phone size={18} />
+        Ligar
+      </a>
+      <Contact {...context} position="barra" class="mobile-wa">
+        WhatsApp
+      </Contact>
+    </div>
+    {enabled && (
+      <aside id="cookies" hidden aria-label="Preferências de cookies">
+        <p>
+          Podemos usar cookies do Google para medir visitas e resultados de anúncios?{' '}
+          <a href={privacy}>Política de privacidade</a>
+        </p>
+        <button class="btn small" data-choice="no">
+          Recusar
+        </button>{' '}
+        <button class="btn small" data-choice="yes">
+          Aceitar
+        </button>
+      </aside>
+    )}
+    <script>
+      import '../utils/events'
+      const menu = document.querySelector('#principal')!
+      const sub = document.getElementById('submenu')!
+      const toggle = document.querySelector('#hamburger')!
+      const subToggle = document.querySelector('#subtoggle')!
+      function dropdown(open = false) {
+        sub.hidden = !open
+        subToggle.setAttribute('aria-expanded', String(open))
+      }
+      function expand(open = false) {
+        menu.classList.toggle('open', open)
+        toggle.setAttribute('aria-expanded', String(open))
+        dropdown()
+      }
+      toggle.addEventListener('click', () => {
+        const open = !menu.classList.contains('open')
+        expand(open)
+        if (open) menu.querySelector('a')!.focus()
+      })
+      subToggle.addEventListener('click', () => dropdown(!!sub.hidden))
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return
+        if (!sub.hidden) {
+          dropdown()
+          ;(subToggle as HTMLElement).focus()
+        } else if (menu.classList.contains('open')) {
+          expand()
+          ;(toggle as HTMLElement).focus()
+        }
+      })
+      for (const event of ['click', 'focusin'])
+        document.addEventListener(event, (e) => {
+          const target = e.target as Element
+          if (!target.closest('header') || (target.closest('header a') && event === 'click')) expand()
+          else if (!target.closest('#subtoggle,#submenu')) dropdown()
+        })
+    </script>
+  </body>
+</html>

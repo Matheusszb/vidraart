@@ -1,0 +1,26 @@
+---
+import { photo } from '../data/photos'
+interface Props {
+  id: number
+  sizes?: string
+  priority?: boolean
+  class?: string
+}
+const { id, sizes = '(max-width: 700px) 100vw, 50vw', priority = false, class: cls } = Astro.props
+const p = photo(id)
+---
+
+<picture class={cls}>
+  <source type="image/avif" srcset={p.set('avif')} sizes={sizes} />
+  <img
+    src={p.src}
+    srcset={p.set('webp')}
+    sizes={sizes}
+    width={p.w}
+    height={p.h}
+    alt={p.alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>

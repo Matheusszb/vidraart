@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.qa/
+*.log
+
+# Originais locais. As versões usadas no site ficam em public/media.
+/WhatsApp Image *.jpeg
+/Logo cromado *.png

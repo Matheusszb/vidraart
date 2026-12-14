@@ -1,0 +1,160 @@
+---
+import { cities, company, greeting, privacy, tel, type City } from '../data/site'
+import { services, type Service } from '../data/services'
+import WA from './WA.astro'
+import { Phone } from '@lucide/astro'
+interface Props {
+  service?: Service
+  city?: City
+}
+const { service, city } = Astro.props
+---
+
+<section class="pale" id="orcamento">
+  <div class="wrap block quote">
+    <div class="prose">
+      <h2 class="rule">Solicite seu orçamento</h2>
+      <p>
+        Conte o que precisa. Vamos preparar sua mensagem para você revisar e enviar no WhatsApp. Lá você
+        também pode anexar fotos.
+      </p>
+      <a class="textlink" href={tel} data-event="phone_click" data-position="formulario">
+        <Phone size={18} />
+        {company.phone}
+      </a>
+      <p>{company.hours}.</p>
+    </div>
+    <form
+      data-wa={'https://wa.me/' + company.number}
+      data-greeting={greeting}
+      method="post"
+      autocomplete="on"
+    >
+      <label>
+        Nome
+        <input name="nome" autocomplete="given-name" maxlength="80" required pattern=".*\S.*" />
+      </label>
+      <label>
+        Cidade
+        <select name="cidade" required>
+          <option value="">Selecione</option>
+          {cities.map((c) => (
+            <option value={c.slug} selected={city?.slug === c.slug}>
+              {c.name}
+            </option>
+          ))}
+          <option value="outra">Outra cidade</option>
+        </select>
+      </label>
+      <label hidden>
+        Qual cidade?
+        <input name="outra" autocomplete="address-level2" maxlength="70" pattern=".*\S.*" />
+      </label>
+      <label>
+        Bairro
+        <input name="bairro" autocomplete="address-level3" maxlength="70" required pattern=".*\S.*" />
+      </label>
+      <label>
+        Serviço desejado
+        <select name="servico" required>
+          <option value="">Selecione</option>
+          {services.map((s) => (
+            <option value={s.slug} selected={service?.slug === s.slug}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Tipo de imóvel
+        <select name="imovel" required>
+          <option value="">Selecione</option>
+          <option>Residencial</option>
+          <option>Comercial</option>
+        </select>
+      </label>
+      <label>
+        Medidas (opcional)
+        <input name="medidas" placeholder="Ex. 2 m × 1,50 m" maxlength="100" />
+      </label>
+      <label class="wide">
+        Descrição da necessidade
+        <textarea
+          name="descricao"
+          rows="4"
+          maxlength="600"
+          required
+          placeholder="Descreva o ambiente e o serviço que você procura."
+        ></textarea>
+      </label>
+      <div class="wide">
+        <p>
+          Os dados serão compartilhados com o WhatsApp ao continuar.{' '}
+          <a href={privacy}>Política de privacidade</a>
+        </p>
+        <button disabled type="submit" class="btn">
+          <WA />
+          Solicitar orçamento pelo WhatsApp
+        </button>
+        <p role="status"></p>
+      </div>
+      <noscript>
+        Ative o JavaScript para montar sua mensagem ou use o link direto para o WhatsApp no rodapé.
+      </noscript>
+    </form>
+  </div>
+</section>
+<script>
+  import { track } from '../utils/events'
+  const form = document.querySelector<HTMLFormElement>('#orcamento form')!
+  const select = (name: string) => form.elements.namedItem(name) as HTMLSelectElement
+  form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled = false
+  const city = select('cidade')
+  const other = form.elements.namedItem('outra') as HTMLInputElement
+  function update() {
+    other.required = city.value === 'outra'
+    other.disabled = !other.required
+    other.parentElement!.hidden = other.disabled
+  }
+  city.onchange = update
+  window.addEventListener('pageshow', update)
+  update()
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea')
+  function validate() {
+    fields.forEach((field) =>
+      field.setCustomValidity(field.required && !field.value.trim() ? 'Preencha este campo.' : ''),
+    )
+  }
+  form.addEventListener('input', () => {
+    validate()
+    form.querySelector('[role="status"]')!.replaceChildren()
+  })
+  form.onsubmit = (e) => {
+    e.preventDefault()
+    validate()
+    if (!form.reportValidity()) return
+    const data = new FormData(form)
+    const get = (key: string) => String(data.get(key) || '').trim()
+    const service = select('servico')
+    const message = [
+      form.dataset.greeting + '.',
+      '',
+      'Nome: ' + get('nome'),
+      'Cidade: ' + (other.required ? get('outra') : city.selectedOptions[0].text),
+      'Bairro: ' + get('bairro'),
+      'Serviço: ' + service.selectedOptions[0].text,
+      'Tipo de imóvel: ' + get('imovel'),
+      'Medidas aproximadas: ' + (get('medidas') || 'Não informadas'),
+      'Descrição: ' + get('descricao'),
+    ].join('\n')
+    const url = form.dataset.wa + '?text=' + encodeURIComponent(message)
+    window.open(url, '_blank', 'noopener,noreferrer')
+    track('quote_form_submit', 'formulario', service.value, city.value)
+    const link = document.createElement('button')
+    link.type = 'button'
+    link.className = 'textlink'
+    link.onclick = () => window.open(url, '_blank', 'noopener,noreferrer')
+    link.textContent = 'Abrir o WhatsApp novamente'
+    form.querySelector('[role="status"]')!.replaceChildren('Mensagem preparada. ', link)
+  }
+</script>

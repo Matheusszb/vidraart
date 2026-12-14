@@ -1,0 +1,31 @@
+# Auditoria de entrega — 14/12/2026
+
+## Resultado local
+
+- Astro 7.5.1 e Node 24.20.0. `npm run check` verificou 37 arquivos sem erros, avisos ou sugestões. Build estático de 17 páginas de conteúdo e uma 404 personalizada. A pasta dist contém 106 arquivos, 4.308.263 bytes ao todo. Esse total inclui todos os tamanhos das fotos e todas as páginas.
+- O teste de produção usou uma origem HTTPS reservada .test. As 17 URLs responderam 200 em servidor local. Sitemap com os mesmos 17 canônicos, robots liberado, JSON-LD legível, um H1 por rota, títulos e descrições sem duplicação. Todas as rotas receberam links internos. Uma rota inexistente retornou 404. A saída final foi recompilada sem domínio e passou novamente, com noindex, robots bloqueado e sitemap sem entradas.
+- Playwright Chromium inspecionou 136 combinações de página e largura em 320, 375, 390, 430, 768, 1024, 1440 e 1920 px sem estouro horizontal. Axe não reportou violações nas regras WCAG 2.0/2.1 A e AA executadas nas 17 páginas em desktop e na home móvel. Verificação automatizada não equivale a certificação de acessibilidade.
+- Capturas de desktop e celular revisadas visualmente com view_image, com Playwright conforme solicitado. Comparação da navegação, hierarquia do título, texto principal, botões, enquadramento da fotografia, faixa de diferenciais e grade de serviços com o estudo visual local. A composição segue o estudo, com marca original em PNG convertida para WebP, fotos reais, conteúdo aprovado no briefing e barra móvel de contato. Não há escritório ou endereço ilustrativo. Ajustados contraste sobre a fotografia, quebras de linha, tamanho da marca, foco do menu e rótulos da galeria. H1 e texto complementar mantidos, com ponto dourado no título.
+- Menu, submenu, Escape, troca de destaque, filtros, ampliação e setas da galeria, formulário vazio e válido, acentuação, caracteres especiais, outra cidade, serviço e município pré-selecionados e destinos de telefone e WhatsApp verificados. Emulações Pixel 7 no Chromium e iPhone 13 no WebKit passaram por menu, galeria e pedido. Sem teste em aparelhos físicos.
+- Verificadas as URLs externas de MTS ARTS, WhatsApp e sua política com respostas finais HTTP 200. A abertura da mensagem no teste foi interceptada. Não foi enviada mensagem nem confirmada a titularidade da conta por contato real.
+- Os cinco eventos previstos foram detectados. Nome, bairro, cidade livre e texto de teste não apareceram na camada de dados. Com configuração temporária de teste e requisições externas interceptadas, houve zero solicitações de tag antes da escolha e na recusa, uma após a aceitação e nenhuma nova após revogar. UTM e identificadores de clique foram reconhecidos. O teste não confirma recebimento no Google.
+- npm audit sem vulnerabilidades conhecidas após atualizar a dependência transitiva css-what. Corrigidos também um tipo de estado do submenu no TypeScript e um import sem uso. Os cabeçalhos de segurança e cache estão configurados para as plataformas de destino. Validar as respostas efetivas após o deploy.
+
+## Lighthouse 13.8 — página inicial
+
+Medição de laboratório no build indexável local, sem tags externas. A prévia entregue bloqueia indexação por segurança e terá outra avaliação de SEO se medida sem configurar o domínio.
+
+| Perfil | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Celular | 100 | 100 | 100 | 100 | 1,44 s | 0 | 41 ms |
+| Desktop | 100 | 100 | 100 | 100 | 0,49 s | 0 | 0 ms |
+
+Há oportunidade de economizar bytes em imagens e CSS crítico. Pontuações variam com CDN, dispositivo, rede e tags. Não há INP ou outros dados de campo disponíveis. Repetir em produção com e sem consentimento e acompanhar dados reais no Search Console.
+
+## Antes da publicação
+
+1. Informar domínio, provedor e plano comercial, validar registros DNS, HTTPS, redirecionamentos, 404 e cabeçalhos. Definir SITE_URL apenas em produção, recompilar e repetir a auditoria.
+2. Conferir autorização de uso das 13 fotos, inclusive pessoas e reflexos. Confirmar o contato de privacidade, identidade do responsável, processos de atendimento, retenção e eventual compartilhamento. Revisar o texto da política com o responsável.
+3. Obter links oficiais do Perfil e de avaliações. Obter IDs de GA4, GTM, Ads e rótulo de conversão conforme a estratégia escolhida. Verificar propriedades de busca, enviar sitemap e testar Schema.org e Rich Results no domínio real. Recusar ou aceitar cookies não foi testado com um contêiner real.
+4. Validar cidades adicionais, guarda-corpos, divisórias e escopo de reparos antes de anunciar. Cruzamentos de serviços e cidades continuam fora do site. Métricas do Planejador, dados de leilão, resultados locais e custos comerciais continuam pendentes.
+5. Nenhuma publicação, mudança de perfil, criação de campanha, cobrança ou ativação externa foi realizada.

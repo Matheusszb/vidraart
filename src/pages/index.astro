@@ -1,0 +1,68 @@
+---
+import Intro from '../components/Intro.astro'
+import Gallery from '../components/Gallery.astro'
+import Process from '../components/Process.astro'
+import Areas from '../components/Areas.astro'
+import FAQ from '../components/FAQ.astro'
+import Quote from '../components/Quote.astro'
+import Contact from '../components/Contact.astro'
+import { profile, reviews } from '../data/config'
+import Base from '../layouts/Base.astro'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+---
+
+<Base
+  title="Vidraçaria em Goiânia e Aparecida de Goiânia | VIDRAART"
+  description="Portas, janelas, box para banheiro, espelhos e manutenção de vidros em Goiânia, Aparecida de Goiânia e região. Solicite seu orçamento com a VIDRAART."
+>
+  <Hero />
+  <Services />
+  <Intro />
+  <Gallery home />
+  <section class="wrap uses">
+    <div>
+      <h2>Para sua casa</h2>
+      <p>
+        Do espelho do lavabo às portas da varanda, planeje cada peça de acordo com a circulação, a luz e o
+        espaço disponível.
+      </p>
+      <a class="textlink" href="/servicos/espelhos-sob-medida/">
+        Conheça os espelhos sob medida
+      </a>
+    </div>
+    <div>
+      <h2>Para sua empresa</h2>
+      <p>
+        Organize o acesso de clientes e a entrada de luz com portas, janelas e esquadrias pensadas para a
+        rotina do seu negócio.
+      </p>
+      <a class="textlink" href="/servicos/portas-de-vidro/">
+        Conheça as portas de vidro
+      </a>
+    </div>
+  </section>
+  <Process />
+  <div class="wrap block columns">
+    <Areas />
+    <FAQ />
+  </div>
+  {profile && (
+    <section class="wrap heading row">
+      <h2>Avaliações no Google</h2>
+      <a class="textlink" href={profile}>
+        Ver perfil e avaliações
+      </a>
+      {reviews && (
+        <a class="textlink" href={reviews}>
+          Avaliar a VIDRAART
+        </a>
+      )}
+    </section>
+  )}
+  <Quote />
+  <section class="wrap final row">
+    <h2>Prefere conversar diretamente?</h2>
+    <Contact position="final">Falar pelo WhatsApp</Contact>
+  </section>
+</Base>

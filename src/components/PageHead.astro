@@ -1,0 +1,33 @@
+---
+import Photo from './Photo.astro'
+import Contact from './Contact.astro'
+import { ArrowDown } from '@lucide/astro'
+interface Props {
+  title: string
+  description: string
+  image?: number
+  service?: string
+  city?: string
+}
+const { title, description, image, service, city } = Astro.props
+---
+
+<section class:list={['wrap', 'pagehead', { spread: image }]}>
+  <div class="prose">
+    <h1 class="rule">{title}</h1>
+    <p>{description}</p>
+    {image && (
+      <div class="actions">
+        <Contact service={service} city={city} position="interna">
+          Orçamento pelo WhatsApp
+        </Contact>
+        {(city || service) && (
+          <a class="textlink" data-event="quote_button_click" data-position="interna" href="#orcamento">
+            Preencher formulário <ArrowDown size={17} />
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+  {image && <Photo id={image} priority />}
+</section>

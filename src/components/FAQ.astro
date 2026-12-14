@@ -1,0 +1,21 @@
+---
+import { ChevronDown } from '@lucide/astro'
+import { faq } from '../data/site'
+interface Props {
+  items?: string[][]
+}
+const { items = faq } = Astro.props
+---
+
+<section class="faq">
+  <h2>Dúvidas frequentes</h2>
+  {items.map(([question, answer]) => (
+    <details>
+      <summary>
+        {question}
+        <ChevronDown size={20} />
+      </summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</section>
