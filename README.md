@@ -33,7 +33,8 @@ Copie `.env.example` para `.env` no desenvolvimento ou use as [variáveis do amb
 
 | Variável | Como usar |
 |---|---|
-| SITE_URL | Origem HTTPS definitiva, sem caminho ou parâmetros. Somente no ambiente de produção. |
+| SITE_URL | Opcional. A origem padrão é `https://vidraart.com.br`, sem www. Informar apenas para substituir o domínio. |
+| SITE_PREVIEW | Use `true` em builds de homologação para bloquear a indexação. Deixe ausente ou `false` em produção. |
 | GOOGLE_BUSINESS_PROFILE_URL | Opcional. Substitui o [perfil da VIDRAART](https://share.google/oTO5d3LXqJgI06kAx) já configurado. |
 | GOOGLE_REVIEW_URL | Link oficial para escrever uma avaliação. O botão de avaliação direta permanece oculto até receber esse link. |
 | GTM_ID | Contêiner web. Tem precedência sobre as tags diretas. |
@@ -41,11 +42,11 @@ Copie `.env.example` para `.env` no desenvolvimento ou use as [variáveis do amb
 | GOOGLE_ADS_CONVERSION_ID, GOOGLE_ADS_CONVERSION_LABEL | Identificador AW- e rótulo da ação do formulário para uso direto. |
 | GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION | Apenas o valor de content da tag de verificação, se optar pelo método HTML. |
 
-Sem SITE_URL, o build usa noindex, robots bloqueado e sitemap sem páginas. O localhost é apenas uma referência técnica. Não publique esse build como versão definitiva. Ao informar a origem, as URLs canônicas, Open Graph, JSON-LD, robots e sitemap passam a usar esse host. Confira a saída de `npm test` e a presença das 17 URLs no sitemap. Não herde as variáveis de produção em previews.
+O build de produção gera URLs canônicas, Open Graph, JSON-LD, robots e [sitemap](https://vidraart.com.br/sitemap.xml) com o domínio oficial. Confira a saída de `npm test` e as 17 URLs antes de publicar. O servidor de desenvolvimento, as prévias do Vercel e as branches diferentes de main no Cloudflare Pages recebem noindex, robots bloqueado e sitemap vazio. Essas detecções dependem das variáveis do provedor. Para outros ambientes de teste, defina SITE_PREVIEW=true antes da compilação. O comando `npm run preview` apenas serve o conteúdo já gerado.
 
 1. Escolha um plano que permita o uso comercial. No [Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/), use o preset Astro, Node 24, comando `npm run build` e diretório `dist`. No Vercel, use Astro com as mesmas opções e plano compatível. O [Hobby](https://vercel.com/docs/plans/hobby) é destinado a uso pessoal não comercial.
 2. Associe o domínio no painel antes de mudar DNS. Siga os valores indicados pelo [Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/) ou pelo [Vercel](https://vercel.com/docs/domains/working-with-domains/add-a-domain). Preserve MX e TXT de outros serviços. Confirme emissão do certificado, HTTPS e renovação.
-3. No provedor, direcione HTTP e o host alternativo para a origem de SITE_URL com redirecionamento permanente preservando caminho e query. Configure 301 para URLs antigas apenas se identificadas. Não há rotas legadas na pasta. Evite redirecionar erros para a home. Use [redirecionamentos do Google Search Central](https://developers.google.com/search/docs/crawling-indexing/301-redirects) como referência.
+3. No provedor, direcione HTTP e www.vidraart.com.br para https://vidraart.com.br com redirecionamento permanente preservando caminho e query. Configure 301 para URLs antigas apenas se identificadas. Não há rotas legadas na pasta. Evite redirecionar erros para a home. Use [redirecionamentos do Google Search Central](https://developers.google.com/search/docs/crawling-indexing/301-redirects) como referência.
 4. Verifique resposta 404 em um caminho inexistente, os cabeçalhos de `public/_headers` ou `vercel.json`, compressão, cache de imagens, ícone, telefone e links em celular. Use HTTPS antes de aplicar HSTS. Proteja previews externos com controle de acesso do provedor.
 5. Confira a política de privacidade com o responsável, permissão de uso das fotografias e links do Google. Depois de publicar, siga [GOOGLE-INTEGRATIONS.md](GOOGLE-INTEGRATIONS.md). Não há publicação, campanha ou conta externa criada por este projeto.
 

@@ -10,10 +10,12 @@ Nenhuma conta foi alterada. A configuração inicial não contém identificadore
    > A VIDRAART atende residências e empresas em Goiânia, Aparecida de Goiânia e região. Trabalhamos com portas e janelas de vidro, box para banheiro, espelhos sob medida, vidros em geral e esquadrias. Fazemos instalação e manutenção de vidros no local do cliente, mediante agendamento.
 
 3. Conferir os oito serviços com o catálogo do site. Publicar fotos próprias autorizadas, sem endereço, dados de clientes ou localização presumida. Aprovar o uso das imagens que mostrem pessoas ou reflexos. Pedir avaliações honestas após o trabalho, sem incentivo ou seleção de clientes por satisfação. Responder sem expor detalhes pessoais.
-4. O link público do perfil já está no site. Para habilitar o botão de avaliação direta, preencher GOOGLE_REVIEW_URL com o link de solicitar avaliações fornecido pelo painel e conferir em janela anônima. Adicionar ao campo de site do perfil a origem definitiva sem barra final seguida de `/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile`. Usar a URL limpa como canônica.
+4. O link público do perfil já está no site. Para habilitar o botão de avaliação direta, preencher GOOGLE_REVIEW_URL com o link de solicitar avaliações fornecido pelo painel e conferir em janela anônima. Após a publicação, usar `https://vidraart.com.br/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile` no campo de site do perfil. Usar a URL limpa como canônica.
 5. Mensalmente comparar cliques no site, ligações e termos do perfil com a campanha orgânica no GA4 e pedidos qualificados registrados pela equipe. Não somar interações como se fossem clientes distintos.
 
 ## Search Console e Bing
+
+Domínio oficial — `vidraart.com.br`. Antes do envio, verificar se [robots.txt](https://vidraart.com.br/robots.txt) libera o rastreamento e se [sitemap.xml](https://vidraart.com.br/sitemap.xml) abre publicamente por HTTPS com 17 URLs do domínio, sem a página 404.
 
 Adicionar a propriedade de domínio, verificar por TXT fornecido no painel e manter o registro. Como alternativa, usar propriedade de prefixo HTTPS e meta de verificação no ambiente. Enviar /sitemap.xml. Inspecionar home, as duas cidades e páginas de serviço no URL Inspection. Conferir URL canônica escolhida, acesso a imagens, conteúdo renderizado e o teste ao vivo antes de solicitar indexação. Acompanhar erros, consultas e Core Web Vitals. No Bing Webmaster Tools, importar a propriedade verificada ou validar separadamente, enviar o sitemap e inspecionar as URLs importantes.
 

@@ -13,4 +13,4 @@ Inventário concluído. Pasta inicial sem código, com 13 JPEG e uma marca PNG t
 
 ## Próxima etapa
 
-Publicação depende do domínio e das validações indicadas em FINAL-AUDIT.md. O build local está em modo de prévia, sem tags externas. Confirmar as informações comerciais pendentes antes de expandir o catálogo ou a cobertura.
+Domínio de produção configurado em `https://vidraart.com.br`. Pendentes a resolução pública de DNS, publicação, validação do HTTPS e envio de `https://vidraart.com.br/sitemap.xml` na propriedade verificada do Search Console. Não há tags externas ativas. Confira FINAL-AUDIT.md antes de publicar.

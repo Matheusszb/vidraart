@@ -17,4 +17,8 @@ export const tracking = {
   label: checked(import.meta.env.GOOGLE_ADS_CONVERSION_LABEL, /^[\w-]+$/),
 }
 export const enabled = Boolean(tracking.gtm || tracking.ga || tracking.ads)
-export const live = !!import.meta.env.SITE && import.meta.env.PROD
+const preview =
+  import.meta.env.SITE_PREVIEW === 'true' ||
+  import.meta.env.VERCEL_ENV === 'preview' ||
+  (import.meta.env.CF_PAGES === '1' && import.meta.env.CF_PAGES_BRANCH !== 'main')
+export const live = !!import.meta.env.SITE && import.meta.env.PROD && !preview
